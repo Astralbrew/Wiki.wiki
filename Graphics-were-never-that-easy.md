@@ -115,5 +115,5 @@ Also, while an entire work of struggle is hidden to you, please note that it has
 Some tips to approach memory shortages:
 - reduce the number of colors of your assets. There are tools online that let you make an image use only 64 colors or any magic number you can imagine. Activate dithering and you wouldn't tell the difference between the original and the paletted one. A crazy but efficient solution is to compile your asset with the `-4bpp` flag reducing it to only 16 colors.
 - keep an eye on empty space. If your asset has an 8 pixel wide transparent border, that's unwisely used space, especially for sprites, because each transparent tile will be allocated separated in the GBA's video memory and... do nothing but eat your VRAM. - unless of course, you have your reasons and want to paint them dynamically or something
-- Analyze your background sizes. Do you really need a 512x512px background to display 5 static status icons over your map? Can you toss the background and convert the icons to sprites to save at least 8KB of background memory? Trust me, you can fit a looot there :))
+- Analyze your background sizes. Do you really need a 512x512px background to display 5 static status icons over your map? Can you toss the background and convert the icons to sprites to save at least 8KB of background memory? Trust me, you can fit a looot in there :))
 

@@ -66,7 +66,7 @@ There are some very-specifically named folders that organize your game data. Ple
 | Tileset     | `ROT_` | **R**ead-**O**nly **T**ileset |
 | Tilemap     | `ROM_` | **R**ead-**O**nly Tile**m**ap |
 
-You'll observe a kind of obsession with naming all the resources "Read-Only". This is because Astralbrew has evolved in parallel with [a similar DS engine](https://github.com/DS-Creator-Dev) I was working on (credits [Kenyon Bowers](https://github.com/orgs/DS-Creator-Dev/people/kenyonbwrs)). Since on the DS those 4MB RAM are shared between code, assets and working space, it _did_ matter whether a thing was _read-only_ in order not to accidentally write it. With that in mind, GBA already stores its resources in a _Read-Only Memory_, but I kept the tradition of making this fact as clear as possible in code. 
+You'll observe a kind of obsession with naming all the resources "Read-Only". This is because Astralbrew has evolved in parallel with [a similar DS engine](https://github.com/DS-Creator-Dev) I was working on (credits [Kenyon Bowers](https://github.com/orgs/DS-Creator-Dev/people/kenyonbwrs)). Since on the DS those 4MB RAM are shared between code, assets and working space, it _did_ matter whether a thing was _read-only_ in order not to accidentally write over it. With that in mind, GBA already stores its resources in a _Read-Only Memory_, but I kept the tradition of making this fact as clear as possible in code. 
 
 Anyway...
 

@@ -149,3 +149,4 @@ astral_launch(SceneA)
 
 If a lot of this stuff is new to you right now, don't worry. Everything will be clarified in the rest of this wiki.
 
+Now that we've seen the main concept, let's try a [Hello world](https://github.com/Astralbrew/Tutorial/wiki/Hello-world,-Astralbrew!)

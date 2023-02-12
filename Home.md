@@ -1,3 +1,9 @@
 This is the Astralbrew Tutorial wiki!
 
 Feel free to find useful tips here, code examples and more.
+
+This wiki is work in progress (as well as the engine).
+
+For now, you can check some highlights:
+
+- [Engine execution flow explained](https://github.com/Astralbrew/Tutorial/wiki/Engine-execution-flow-explained)

@@ -137,6 +137,9 @@ You're a brilliant coder and you find this working approach:
 
 ```C++
 int frame_count = 0;
+
+void do_my_repetitive_code(void* sender, void* args) { ... }
+
 void frame() override {
     frame_count++;
     if(frame_count==10) {
@@ -151,9 +154,7 @@ I congratulate you for this solution, but with Astralbrew you can write a cleane
 ```
 BindingObjectScheduledTask my_task = BindingObjectScheduledTask(&MyScene::do_my_repetitive_code, this, 10, 0);
 
-void do_my_repetitive_code(void* sender, void* args) {
-    //...    
-}
+void do_my_repetitive_code(void* sender, void* args) { ... }
 
 void init() override {
     schedule_task(&my_task);
@@ -167,7 +168,50 @@ The advantage of task scheduling is that you can run multiple tasks without need
 
 **Do not use _too many_ tasks!** The GBA isn't some multithreaded beast, so bloating the game loop with tons of small tasks will end up affecting your performance.
 
+## Once is a lifetime event
 
+Let's say you want something to happen exactly once in your code. Something like this:
+
+```C++
+bool boost_given = false;
+
+void give_boost() { ... }
+
+void on_key_down(void* sender, void* _keys) {
+    int keys = (int)_keys;
+    if(keys & Keys::Select) {
+        if(!boost_given) {
+            give_boost();
+            boost_given = true;
+        }
+    }
+}
+```
+
+The first time player presses Select, they receive some sort of boost. But if Select is pressed twice, nothing will happen. This is a `OneTimeAction`!
+
+```C++
+
+OneTimeAction give_boost_action = OneTimeAction(&MainScene::give_boost, this);
+
+void give_boost(void* sender, void* args) { ... }
+
+void on_key_down(void* sender, void* _keys) {
+    int keys = (int)_keys;
+    if(keys & Keys::Select) {
+        give_boost_action.execute(); // this will happen exactly once!      
+    }
+}
+```
+
+Observe that `OneTimeAction`s don't need to be registered to the Scene, they simply belong to the object. And you can even do cooler stuff like that:
+
+```C++
+class MyScene : public Scene {
+    Player* player;
+    OneTimeAction cast_action_on_player = OneTimeAction(&Player::increase_health, player);
+}
+```
 
 
 

@@ -92,7 +92,7 @@ class LevelSelector : public Scene {
 };
 ```
 
-Even though it's not obvious, this is a biig no-no. _So what's the problem?_ Internally, the close() method calls `delete this;` which self destroys the current running scene, along with all its data. Which means that trying to access `this->level_id` after closing the scene will read from a memory zone out in the wild, which is no longer guaranteed to contain the real `level_id` but some random junk data. This is why you shouldn't do something like the code above.
+Even though it's not obvious, this is a biig no-no. _So what's the problem?_ Internally, the close() method internally calls `delete this;` which self destroys the current running scene, along with all its data. Which means that trying to access `this->level_id` after closing the scene will read from a memory zone out in the wild, which is no longer guaranteed to contain the real `level_id` but some random junk data. This is why you shouldn't do something like the code above.
 
 Instead, you need to make a backup of your relevant data:
 

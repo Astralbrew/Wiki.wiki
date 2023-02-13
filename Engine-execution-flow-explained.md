@@ -150,3 +150,5 @@ astral_launch(SceneA)
 If a lot of this stuff is new to you right now, don't worry. Everything will be clarified in the rest of this wiki.
 
 Now that we've seen the main concept, let's try a [Hello world](https://github.com/Astralbrew/Tutorial/wiki/Hello-world,-Astralbrew!)
+
+For interested folks, this may answer some of your possible questions: [Scene - should I (not) do X?](https://github.com/Astralbrew/Wiki/wiki/Scene---should-I-(not)-do-X%3F)

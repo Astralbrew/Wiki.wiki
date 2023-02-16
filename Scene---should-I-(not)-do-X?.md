@@ -151,7 +151,7 @@ void frame() override {
 
 I congratulate you for this solution, but with Astralbrew you can write a cleaner code, using a specialized `ScheduledTask` object
 
-```
+```C++
 BindingObjectScheduledTask my_task = BindingObjectScheduledTask(&MyScene::do_my_repetitive_code, this, 10, 0);
 
 void do_my_repetitive_code(void* sender, void* args) { ... }

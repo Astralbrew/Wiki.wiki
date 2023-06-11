@@ -111,7 +111,7 @@ A frameset is a collection of frames that can be played in an animated loop.
 cat_front_anim = cat->get_visual()->add_frameset(cat_front_0, cat_front_1, cat_front_2, ObjVisual::FRAMESET_END);
 ```
 
-The `add_frameset` method has a variable number of parameters which represent the frame id's included in the frameset, but it should end with the `FRAMESET_END` flag to mark the end of the sequence. It returns an _animation id_ whom we can use to play that sprite animation:
+The `add_frameset` method has a variable number of parameters which represent the frame id's included in the frameset, but it should end with the `FRAMESET_END` flag to mark the end of the sequence. It returns an _animation id_ which we can use to play that sprite animation:
 
 ```C++
 if(keys & Keys::Down)
